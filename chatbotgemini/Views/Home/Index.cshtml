@@ -1,0 +1,91 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="chat-container">
+    <div id="chatHistory" class="chat-history">
+        <!-- Messages will appear here -->
+    </div>
+
+    <div class="chat-input d-flex mt-3">
+        <input type="text" id="userInput" class="form-control me-2" placeholder="Type your message..." />
+        <button class="btn btn-primary" id="sendBtn" onclick="send()">Send</button>
+    </div>
+</div>
+
+<style>
+    .chat-container {
+        max-width: 700px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .chat-history {
+        background: #f8f9fa;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 15px;
+        height: 400px;
+        overflow-y: auto;
+        box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        margin-bottom: 10px;
+    }
+
+    .message {
+        margin: 8px 0;
+        padding: 10px 14px;
+        border-radius: 12px;
+        max-width: 75%;
+        word-wrap: break-word;
+    }
+
+    .user {
+        background: #007bff;
+        color: white;
+        margin-left: auto;
+        text-align: right;
+    }
+
+    .bot {
+        background: #e9ecef;
+        color: black;
+        margin-right: auto;
+        text-align: left;
+    }
+</style>
+
+<script>
+
+
+
+            function send() {
+        const userInput = document.getElementById("userInput").value;
+
+        console.log("Send button clicked:", userInput);
+
+        // AJAX call
+        fetch('/Home/sendmessage', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json', // important
+               
+            },
+            body: JSON.stringify({ message: userInput }) // send JSON object
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log("Response from server:", data);
+
+            // Optional: Append response to chatHistory
+            const chatHistory = document.getElementById("chatHistory");
+            chatHistory.innerHTML += `<div><b>User:</b> ${userInput}</div>`;
+            chatHistory.innerHTML += `<div><b>Bot:</b> ${data.response}</div>`;
+
+            // Clear input
+            document.getElementById("userInput").value = '';
+        })
+        .catch(error => console.error("Error:", error));
+    }
+
+   
+</script>
