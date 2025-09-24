@@ -13,7 +13,7 @@ public class GeminiChatService
 
     public async Task<string > getchatresponse(string prompt)
     {
-        var key = "AIzaSyDtP4qYAlFHdseLzz4EpQPdHoB2HMNiPzA";
+        var key = "AIzaSyDtfgssgP4qYGEVWXsvdECegAlFHdsEVEVeLzz4SDRVEpQPdHoB2HWGTHGMNiPzA";
         var apiurl = $"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={key}";
 
         var body = new
